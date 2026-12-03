@@ -1,4 +1,4 @@
-"""Implement the six TODO hooks in this module.
+"""Route planning, state estimation, predictive control, and run evaluation.
 
 Distances use meters, angles use radians, and time uses seconds.
 """
@@ -21,8 +21,7 @@ class SearchResult:
 
 
 def astar_search(grid: GridMap, start: Cell, goal: Cell) -> SearchResult | None:
-    """Return the search result, or None when the goal is unreachable."""
-    # TODO: Implement A* using GridMap dimensions and blocked cells.
+    """Search the free cells with A* and return None if the goal is unreachable."""
 
     # initialization
     pq = []
@@ -70,7 +69,6 @@ def reconstruct_path(
     result: SearchResult, start: Cell, goal: Cell
 ) -> tuple[Cell, ...]:
     """Return an ordered sequence of cells including both endpoints."""
-    # TODO: Reconstruct the route from the search result.
     path = []
     next_node = None
     current_node = goal
@@ -99,13 +97,12 @@ def estimate_state(
     *,
     settings: Settings | None = None,
 ) -> EstimatorState:
-    """Return the updated pose and 3×3 covariance.
+    """Fuse wheel speed, gyro, and GPS to update the pose and 3×3 covariance.
 
     The first call after reset uses the scenario's start pose and the configured
     initial covariance, with dt=0. Later calls receive the previous estimator
     state and the elapsed simulation time.
     """
-    # TODO: Implement the EKF prediction and measurement update.
     settings = settings or Settings()
     rear_offset = settings.car.wheelbase / 2 if settings.car else 0.0
     state = prior.pose
@@ -309,8 +306,7 @@ def solve_car_mpc(
 def should_replan(
     estimate: Pose, path: tuple[Point, ...], goal: Point, grid: GridMap
 ) -> bool:
-    """Decide whether to replace an existing path before the next command."""
-    # TODO: Implement your replanning policy.
+    """Request a route if it is missing or the estimate is over 0.75 m from it."""
     if not path:
         return True
     
@@ -353,8 +349,7 @@ class EvaluationSample:
 
 
 def evaluate_run(samples: tuple[EvaluationSample, ...]) -> Mapping[str, float]:
-    """Return named metrics for a completed run."""
-    # TODO: Define and calculate evaluation metrics from the supplied samples.
+    """Report elapsed time, collisions, and EKF position RMSE when available."""
     if not samples:
         return {"elapsed_s":0.0, "collisions":0}
 

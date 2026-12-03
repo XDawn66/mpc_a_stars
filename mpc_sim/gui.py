@@ -325,7 +325,7 @@ class SimulatorWindow:
         except NotImplementedError as exc:
             self.pause()
             self.autonomy.prediction = ()
-            self.status.set(f"TODO in algorithms.py · {exc}")
+            self.status.set(f"Algorithm unavailable · {exc}")
         except (NoRouteError, ValueError) as exc:
             self.pause()
             self.autonomy.prediction = ()
@@ -342,7 +342,7 @@ class SimulatorWindow:
         try:
             metrics = algorithms.evaluate_run(tuple(self.samples))
         except NotImplementedError as exc:
-            self.status.set(f"TODO in algorithms.py · {exc}")
+            self.status.set(f"Algorithm unavailable · {exc}")
             return
         self.status.set("Paused")
         messagebox.showinfo(
